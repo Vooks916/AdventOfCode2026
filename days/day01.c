@@ -10,22 +10,22 @@
 
 #define INPUT_CAP 8192U
 #define LINES_CAP 2048U
-#define MAX_ID 1000U
-#define NUM_MAX_VALUES 3U
+#define MAX_ID 999U
+#define NUM_TOP_IDS 3U
 
-aoc_status_t part_1(char *lines[], size_t num_lines, uint64_t *part_1_answer) {
+static aoc_status_t part_1(char *lines[], size_t num_lines, uint64_t *part_1_answer) {
     aoc_status_t status = AOC_OK;
-    static uint16_t id_count[MAX_ID];
-    static uint16_t max_counts[NUM_MAX_VALUES];
+    static uint16_t id_count[MAX_ID + 1U];
+    static uint16_t top_ids[NUM_TOP_IDS]; // ID 0 doubles as "empty slot". It should not show up in the dataset
     char *end = NULL;
 
-    for (size_t i = 0U; i < num_lines && status == AOC_OK; i++) {
+    for (size_t i = 0U; (i < num_lines) && (status == AOC_OK); i++) {
         errno = 0;
         unsigned long value = strtoul(lines[i], &end, 10);
 
-        if (end == lines[i] || *end != '\0') {
+        if ((end == lines[i]) || (*end != '\0')) {
             status = AOC_UNEXPECTED_INPUT;
-        } else if (errno == ERANGE || value > UINT16_MAX) {
+        } else if ((errno == ERANGE) || (value > MAX_ID)) {
             status = AOC_NUMBER_TOO_LARGE;
         } else {
             uint16_t id = (uint16_t)value;
@@ -34,20 +34,22 @@ aoc_status_t part_1(char *lines[], size_t num_lines, uint64_t *part_1_answer) {
     }
 
     // Arg I couldn't logic out making this work in the for loop above :(
-    for (uint16_t i = 0U; i < MAX_ID; i++) {
-        for (uint16_t j = 0U; j < NUM_MAX_VALUES; j++) {
-            if (id_count[i] > id_count[max_counts[j]]) {
-                for (uint16_t k = NUM_MAX_VALUES - 1U; k > j; k--) {
-                    max_counts[k] = max_counts[k - 1U];
+    if (status == AOC_OK) {
+        for (uint16_t i = 0U; i <= MAX_ID; i++) {
+            for (uint16_t j = 0U; j < NUM_TOP_IDS; j++) {
+                if (id_count[i] > id_count[top_ids[j]]) {
+                    for (uint16_t k = NUM_TOP_IDS - 1U; k > j; k--) {
+                        top_ids[k] = top_ids[k - 1U];
+                    }
+                    top_ids[j] = i;
+                    break;
                 }
-                max_counts[j] = i;
-                break;
             }
         }
     }
 
     if (status == AOC_OK) {
-        *part_1_answer = max_counts[0] * max_counts[1] * max_counts[2];
+        *part_1_answer = (uint64_t)top_ids[0] * (uint64_t)top_ids[1] * (uint64_t)top_ids[2];
     }
 
     return status;

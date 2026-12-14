@@ -16,6 +16,7 @@ add_compile_options(
         -Werror
         -Wwrite-strings
         -Wswitch-enum
+        -Wmissing-prototypes
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
