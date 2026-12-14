@@ -29,6 +29,12 @@ const char *aoc_status_str(aoc_status_t status) {
         case AOC_TOO_MANY_LINES:
             status_str = "AOC_TOO_MANY_LINES";
             break;
+        case AOC_UNEXPECTED_INPUT:
+            status_str = "AOC_UNEXPECTED_INPUT";
+            break;
+        case AOC_NUMBER_TOO_LARGE:
+            status_str = "AOC_NUMBER_TOO_LARGE";
+            break;
         default:
             status_str = "UNKNOWN";
             break;

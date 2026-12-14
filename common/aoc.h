@@ -14,7 +14,9 @@ typedef enum {
     AOC_FILE_TOO_BIG,
     AOC_FAILED_TO_CLOSE_FILE,
     AOC_INVALID_ARGUMENT,
-    AOC_TOO_MANY_LINES
+    AOC_TOO_MANY_LINES,
+    AOC_UNEXPECTED_INPUT,
+    AOC_NUMBER_TOO_LARGE
 } aoc_status_t;
 
 // Returns a printable name for status. Never returns NULL
